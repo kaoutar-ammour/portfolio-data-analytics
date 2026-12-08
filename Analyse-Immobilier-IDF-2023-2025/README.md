@@ -1,8 +1,8 @@
-\# Analyse du marché immobilier en Île-de-France (2023-2025)
+﻿# Analyse du marché immobilier en Île-de-France (2023-2025)
 
 
 
-\## 1. Présentation du projet
+## 1. Présentation du projet
 
 
 
@@ -14,7 +14,7 @@ Il couvre l'ensemble de la chaîne de traitement des données, depuis la collect
 
 
 
-\## 2. Contexte et problématique
+## 2. Contexte et problématique
 
 
 
@@ -22,7 +22,7 @@ Le marché immobilier francilien présente d'importantes disparités de prix sel
 
 
 
-\*\*Problématique :\*\*
+**Problématique :**
 
 
 
@@ -30,29 +30,29 @@ Comment exploiter un volume important de données immobilières afin de comprend
 
 
 
-\## 3. Objectifs du projet
+## 3. Objectifs du projet
 
 
 
-\- Analyser l'évolution des prix immobiliers entre 2023 et 2025.
+- Analyser l'évolution des prix immobiliers entre 2023 et 2025.
 
-\- Calculer les prix moyens et médians au m².
+- Calculer les prix moyens et médians au m².
 
-\- Comparer les maisons et les appartements.
+- Comparer les maisons et les appartements.
 
-\- Identifier les zones les plus chères et les plus accessibles.
+- Identifier les zones les plus chères et les plus accessibles.
 
-\- Comparer Paris avec le reste de l'Île-de-France.
+- Comparer Paris avec le reste de l'Île-de-France.
 
-\- Segmenter le marché immobilier avec l'algorithme K-means.
+- Segmenter le marché immobilier avec l'algorithme K-means.
 
-\- Construire des tableaux de bord interactifs.
+- Construire des tableaux de bord interactifs.
 
-\- Formuler des recommandations métier.
+- Formuler des recommandations métier.
 
 
 
-\## 4. Périmètre géographique et temporel
+## 4. Périmètre géographique et temporel
 
 
 
@@ -61,28 +61,19 @@ Période étudiée : 2023, 2024 et 2025.
 
 
 | Code | Département |
-
 |---|---|
-
 | 75 | Paris |
-
 | 77 | Seine-et-Marne |
-
 | 78 | Yvelines |
-
 | 91 | Essonne |
-
 | 92 | Hauts-de-Seine |
-
 | 93 | Seine-Saint-Denis |
-
 | 94 | Val-de-Marne |
-
 | 95 | Val-d'Oise |
 
 
 
-\## 5. Sources des données
+## 5. Sources des données
 
 
 
@@ -101,15 +92,10 @@ Jeu de données : Demandes de valeurs foncières (DVF).
 
 
 | Année | Lignes France | Lignes Île-de-France |
-
 |---|---:|---:|
-
 | 2023 | 3 819 188 | 456 657 |
-
 | 2024 | 3 505 340 | 421 790 |
-
 | 2025 | 3 793 113 | 453 364 |
-
 | Total | 11 117 641 | 1 331 811 |
 
 
@@ -122,7 +108,7 @@ Les fichiers bruts ne sont pas inclus dans ce dépôt en raison de leur volumét
 
 
 
-\## 6. Architecture technique
+## 6. Architecture technique
 
 
 
@@ -130,71 +116,55 @@ Les fichiers bruts ne sont pas inclus dans ce dépôt en raison de leur volumét
 
 flowchart TD
 
-&#x20;   A\["Données DVF - TXT"] --> B\["Python - PyCharm - Pandas"]
+&#x20;   A["Données DVF - TXT"] --> B["Python - PyCharm - Pandas"]
 
-&#x20;   B --> C\["Extraction, nettoyage et transformation"]
+&#x20;   B --> C["Extraction, nettoyage et transformation"]
 
-&#x20;   C --> D\["MongoDB Atlas"]
+&#x20;   C --> D["MongoDB Atlas"]
 
-&#x20;   D --> E\["Pipelines d'agrégation"]
+&#x20;   D --> E["Pipelines d'agrégation"]
 
-&#x20;   E --> F\["Machine Learning - K-means"]
+&#x20;   E --> F["Machine Learning - K-means"]
 
-&#x20;   E --> G\["MySQL - Entrepôt de données"]
+&#x20;   E --> G["MySQL - Entrepôt de données"]
 
 &#x20;   F --> G
 
 &#x20;   C --> G
 
-&#x20;   G --> H\["Power BI"]
+&#x20;   G --> H["Power BI"]
 
-&#x20;   H --> I\["Analyse et recommandations métier"]
+&#x20;   H --> I["Analyse et recommandations métier"]
 
 ```
 
 
 
-\## 7. Technologies utilisées
+## 7. Technologies utilisées
 
 
 
 | Technologie | Utilisation |
-
 |---|---|
-
 | Python | Traitement et automatisation |
-
 | PyCharm | Environnement de développement |
-
 | Pandas | Manipulation et nettoyage des données |
-
 | NumPy | Calcul numérique |
-
 | PyMongo | Connexion Python à MongoDB |
-
 | MongoDB Atlas | Stockage NoSQL dans le cloud |
-
 | Scikit-learn | Machine Learning |
-
 | Matplotlib | Visualisation des résultats ML |
-
 | MySQL | Entrepôt de données relationnel |
-
 | MySQL Connector | Connexion Python à MySQL |
-
 | Power BI | Business Intelligence |
-
 | Power Query | Préparation des données |
-
 | DAX | Calcul des indicateurs |
-
 | Trello | Gestion et suivi du projet |
-
 | GitHub | Documentation et partage du projet |
 
 
 
-\## 8. Extraction, nettoyage et transformation
+## 8. Extraction, nettoyage et transformation
 
 
 
@@ -206,50 +176,42 @@ Principales opérations réalisées :
 
 
 
-\- Lecture des fichiers TXT.
+- Lecture des fichiers TXT.
 
-\- Vérification de la structure des données.
+- Vérification de la structure des données.
 
-\- Filtrage des huit départements franciliens.
+- Filtrage des huit départements franciliens.
 
-\- Sélection des maisons et des appartements.
+- Sélection des maisons et des appartements.
 
-\- Sélection des ventes.
+- Sélection des ventes.
 
-\- Contrôle des valeurs foncières.
+- Contrôle des valeurs foncières.
 
-\- Contrôle des surfaces habitables.
+- Contrôle des surfaces habitables.
 
-\- Normalisation des codes géographiques.
+- Normalisation des codes géographiques.
 
-\- Transformation des dates.
+- Transformation des dates.
 
-\- Identification des ventes potentiellement ambiguës.
+- Identification des ventes potentiellement ambiguës.
 
-\- Calcul du prix au m².
+- Calcul du prix au m².
 
 
 
-\### Résultats du traitement
+### Résultats du traitement
 
 
 
 | Étape | Nombre de lignes |
-
 |---|---:|
-
 | Données brutes France | 11 117 641 |
-
 | Données Île-de-France | 1 331 811 |
-
 | Données nettoyées | 475 517 |
-
 | Lignes potentiellement ambiguës | 124 374 |
-
 | Lignes avec prix au m² calculé | 351 143 |
-
 | Lignes avec prix au m² strictement positif | 351 136 |
-
 | Observations retenues pour l'analyse | 344 117 |
 
 
@@ -278,31 +240,31 @@ Les volumes correspondent à des lignes ou observations DVF et non nécessaireme
 
 
 
-\## 9. Stockage et analyse avec MongoDB Atlas
+## 9. Stockage et analyse avec MongoDB Atlas
 
 
 
-Base de données : `immobilier\_idf`
+Base de données : `immobilier_idf`
 
 
 
-Collection : `transactions\_dvf`
+Collection : `transactions_dvf`
 
 
 
-\- Nombre de documents stockés : 475 517.
+- Nombre de documents stockés : 475 517.
 
-\- Nombre de champs métier : 15.
+- Nombre de champs métier : 15.
 
-\- Insertion par lots de 5 000 documents.
+- Insertion par lots de 5 000 documents.
 
-\- Taille BSON estimée avant insertion : 169,64 Mio.
+- Taille BSON estimée avant insertion : 169,64 Mio.
 
-\- Utilisation d'un cluster cloud MongoDB Atlas.
+- Utilisation d'un cluster cloud MongoDB Atlas.
 
 
 
-\### Pipelines d'agrégation
+### Pipelines d'agrégation
 
 
 
@@ -310,27 +272,27 @@ Onze pipelines ont été réalisés :
 
 
 
-1\. Évolution annuelle des prix.
+1. Évolution annuelle des prix.
 
-2\. Diagnostic des valeurs extrêmes.
+2. Diagnostic des valeurs extrêmes.
 
-3\. Analyse globale après filtrage.
+3. Analyse globale après filtrage.
 
-4\. Évolution annuelle après filtrage.
+4. Évolution annuelle après filtrage.
 
-5\. Analyse par département.
+5. Analyse par département.
 
-6\. Comparaison Paris et Île-de-France hors Paris.
+6. Comparaison Paris et Île-de-France hors Paris.
 
-7\. Comparaison maisons et appartements.
+7. Comparaison maisons et appartements.
 
-8\. Classement des zones par prix médian.
+8. Classement des zones par prix médian.
 
-9\. Identification des zones chères et accessibles.
+9. Identification des zones chères et accessibles.
 
-10\. Évolution des prix par département.
+10. Évolution des prix par département.
 
-11\. Préparation des données pour le clustering.
+11. Préparation des données pour le clustering.
 
 
 
@@ -338,7 +300,7 @@ Les agrégations utilisent notamment les opérateurs `$match`, `$group`, `$proje
 
 
 
-\## 10. Machine Learning : K-means
+## 10. Machine Learning : K-means
 
 
 
@@ -346,15 +308,15 @@ L'objectif du Machine Learning est de segmenter les zones immobilières selon le
 
 
 
-\### Préparation des données
+### Préparation des données
 
 
 
-\- 689 zones géographiques : communes et arrondissements parisiens.
+- 689 zones géographiques : communes et arrondissements parisiens.
 
-\- 336 983 observations représentées.
+- 336 983 observations représentées.
 
-\- Minimum de 30 observations par zone.
+- Minimum de 30 observations par zone.
 
 
 
@@ -362,11 +324,11 @@ Trois variables ont été sélectionnées :
 
 
 
-\- Prix médian au m².
+- Prix médian au m².
 
-\- Surface moyenne des logements.
+- Surface moyenne des logements.
 
-\- Pourcentage d'appartements.
+- Pourcentage d'appartements.
 
 
 
@@ -374,7 +336,7 @@ Les variables ont été standardisées avec StandardScaler.
 
 
 
-\### Choix du nombre de clusters
+### Choix du nombre de clusters
 
 
 
@@ -386,42 +348,38 @@ Le choix repose sur la méthode du coude et le score de silhouette.
 
 
 
-\- Nombre de clusters retenu : 3.
+- Nombre de clusters retenu : 3.
 
-\- Inertie : 630,72.
+- Inertie : 630,72.
 
-\- Score de silhouette : 0,4623.
-
-
-
-\### Méthode du coude
+- Score de silhouette : 0,4623.
 
 
 
-!\[Méthode du coude](Data\_resultats/methode\_du\_coude.png)
+### Méthode du coude
 
 
 
-\### Score de silhouette
+![Méthode du coude](Data_resultats/methode_du_coude.png)
 
 
 
-!\[Score de silhouette](Data\_resultats/score\_silhouette.png)
+### Score de silhouette
 
 
 
-\### Résultats du clustering
+![Score de silhouette](Data_resultats/score_silhouette.png)
+
+
+
+### Résultats du clustering
 
 
 
 | Profil immobilier | Zones | Prix médian moyen au m² | Surface moyenne | Appartements |
-
 |---|---:|---:|---:|---:|
-
 | Marché accessible - Maisons | 352 | 3 147,29 € | 92,43 m² | 19,58 % |
-
 | Marché intermédiaire | 287 | 3 708,47 € | 72,27 m² | 63,15 % |
-
 | Marché cher - Appartements | 50 | 8 457,38 € | 57,05 m² | 95,31 % |
 
 
@@ -434,23 +392,23 @@ Les noms des profils ont été attribués après interprétation des résultats 
 
 
 
-!\[Répartition des clusters](Data\_resultats/repartition\_clusters.png)
+![Répartition des clusters](Data_resultats/repartition_clusters.png)
 
 
 
-!\[Comparaison des prix](Data\_resultats/comparaison\_prix\_clusters.png)
+![Comparaison des prix](Data_resultats/comparaison_prix_clusters.png)
 
 
 
-!\[Visualisation K-means](Data\_resultats/visualisation\_kmeans.png)
+![Visualisation K-means](Data_resultats/visualisation_kmeans.png)
 
 
 
-\## 11. Entrepôt de données MySQL
+## 11. Entrepôt de données MySQL
 
 
 
-Base de données : `immobilier\_idf\_dw`
+Base de données : `immobilier_idf_dw`
 
 
 
@@ -459,22 +417,14 @@ Le modèle relationnel repose sur une structure en flocon pour la dimension géo
 
 
 | Table | Nombre de lignes |
-
 |---|---:|
-
-| dim\_departement | 8 |
-
-| dim\_commune | 1 281 |
-
-| dim\_temps | 3 |
-
-| dim\_type\_logement | 2 |
-
-| fait\_immobilier | 344 117 |
-
-| profils\_clusters | 3 |
-
-| resultats\_clustering | 689 |
+| dim_departement | 8 |
+| dim_commune | 1 281 |
+| dim_temps | 3 |
+| dim_type_logement | 2 |
+| fait_immobilier | 344 117 |
+| profils_clusters | 3 |
+| resultats_clustering | 689 |
 
 
 
@@ -494,7 +444,7 @@ Des requêtes SQL permettent de vérifier les volumes, les indicateurs et la coh
 
 
 
-\## 12. Business Intelligence avec Power BI
+## 12. Business Intelligence avec Power BI
 
 
 
@@ -502,100 +452,89 @@ Quatre tableaux de bord interactifs ont été réalisés.
 
 
 
-\### Page 1 - Vue générale
+### Page 1 - Vue générale
 
 
 
-\- Indicateurs clés du marché immobilier.
+- Indicateurs clés du marché immobilier.
 
-\- Évolution annuelle des prix.
+- Évolution annuelle des prix.
 
-\- Répartition des maisons et des appartements.
+- Répartition des maisons et des appartements.
 
-\- Filtres par année, département et type de logement.
-
-
-
-\### Page 2 - Analyse territoriale
+- Filtres par année, département et type de logement.
 
 
 
-\- Comparaison des huit départements.
-
-\- Évolution des prix par département.
-
-\- Top 10 des zones les plus chères.
-
-\- Top 10 des zones les plus accessibles.
+### Page 2 - Analyse territoriale
 
 
 
-\### Page 3 - Analyse comparative des logements
+- Comparaison des huit départements.
+
+- Évolution des prix par département.
+
+- Top 10 des zones les plus chères.
+
+- Top 10 des zones les plus accessibles.
 
 
 
-\- Comparaison des prix moyens et médians.
-
-\- Comparaison des surfaces moyennes.
-
-\- Nombre d'observations par type de logement.
-
-\- Évolution annuelle des prix.
+### Page 3 - Analyse comparative des logements
 
 
 
-\### Page 4 - Segmentation du marché immobilier
+- Comparaison des prix moyens et médians.
+
+- Comparaison des surfaces moyennes.
+
+- Nombre d'observations par type de logement.
+
+- Évolution annuelle des prix.
 
 
 
-\- Répartition des zones par profil.
-
-\- Comparaison des surfaces moyennes.
-
-\- Comparaison des prix médians moyens.
-
-\- Visualisation des trois clusters.
+### Page 4 - Segmentation du marché immobilier
 
 
 
-\## 13. Principaux résultats
+- Répartition des zones par profil.
+
+- Comparaison des surfaces moyennes.
+
+- Comparaison des prix médians moyens.
+
+- Visualisation des trois clusters.
 
 
 
-\### Indicateurs globaux
+## 13. Principaux résultats
+
+
+
+### Indicateurs globaux
 
 
 
 | Indicateur | Résultat |
-
 |---|---:|
-
 | Nombre d'observations | 344 117 |
-
 | Prix moyen au m² | 5 794,44 € |
-
 | Prix médian au m² | 4 756,10 € |
-
 | Surface moyenne | 67,39 m² |
-
 | Nombre de départements | 8 |
-
 | Évolution du prix moyen 2023-2025 | -3,70 % |
 
 
 
-\### Évolution annuelle
+### Évolution annuelle
 
 
 
 | Année | Observations | Prix moyen au m² |
-
 |---|---:|---:|
-
 | 2023 | 117 076 | 5 955,98 € |
-
 | 2024 | 103 831 | 5 682,02 € |
-
 | 2025 | 123 210 | 5 735,68 € |
 
 
@@ -604,42 +543,30 @@ Le prix moyen diminue de 4,60 % entre 2023 et 2024, puis augmente légèrement d
 
 
 
-\### Comparaison par département
+### Comparaison par département
 
 
 
 | Département | Prix moyen au m² |
-
 |---|---:|
-
 | Paris | 9 955,69 € |
-
 | Hauts-de-Seine | 6 903,61 € |
-
 | Val-de-Marne | 5 252,97 € |
-
 | Yvelines | 4 329,97 € |
-
 | Seine-Saint-Denis | 4 329,95 € |
-
 | Val-d'Oise | 3 570,85 € |
-
 | Essonne | 3 338,58 € |
-
 | Seine-et-Marne | 3 188,27 € |
 
 
 
-\### Comparaison par type de logement
+### Comparaison par type de logement
 
 
 
 | Type | Observations | Prix moyen au m² | Surface moyenne |
-
 |---|---:|---:|---:|
-
 | Appartement | 249 382 | 6 397,02 € | 55,75 m² |
-
 | Maison | 94 735 | 4 208,19 € | 98,03 m² |
 
 
@@ -648,71 +575,71 @@ Les appartements présentent un prix moyen au m² plus élevé, tandis que les m
 
 
 
-\## 14. Recommandations métier
+## 14. Recommandations métier
 
 
 
-\- Adapter les recherches immobilières au budget et aux besoins de surface.
+- Adapter les recherches immobilières au budget et aux besoins de surface.
 
-\- Étudier les départements présentant des prix relativement accessibles.
+- Étudier les départements présentant des prix relativement accessibles.
 
-\- Utiliser les profils K-means pour mieux comprendre les différents marchés locaux.
+- Utiliser les profils K-means pour mieux comprendre les différents marchés locaux.
 
-\- Privilégier les prix médians pour limiter l'influence des valeurs extrêmes.
+- Privilégier les prix médians pour limiter l'influence des valeurs extrêmes.
 
-\- Suivre régulièrement l'évolution des prix par département.
+- Suivre régulièrement l'évolution des prix par département.
 
-\- Utiliser les tableaux de bord comme outils d'aide à la décision.
-
-
-
-\## 15. Limites et perspectives
+- Utiliser les tableaux de bord comme outils d'aide à la décision.
 
 
 
-\### Limites
+## 15. Limites et perspectives
 
 
 
-\- Périmètre limité à l'Île-de-France.
-
-\- Période d'analyse limitée à trois années.
-
-\- Absence d'identifiant unique de mutation exploitable dans les fichiers sources.
-
-\- Identification des ventes ambiguës fondée sur une règle heuristique.
-
-\- Exclusion de certaines observations extrêmes potentiellement valides.
-
-\- Absence de certaines caractéristiques comme l'état du logement ou sa performance énergétique.
-
-\- Séparation modérée des clusters.
-
-\- Les évolutions des prix moyens ne constituent pas un indice immobilier à qualité constante.
+### Limites
 
 
 
-\### Perspectives d'amélioration
+- Périmètre limité à l'Île-de-France.
+
+- Période d'analyse limitée à trois années.
+
+- Absence d'identifiant unique de mutation exploitable dans les fichiers sources.
+
+- Identification des ventes ambiguës fondée sur une règle heuristique.
+
+- Exclusion de certaines observations extrêmes potentiellement valides.
+
+- Absence de certaines caractéristiques comme l'état du logement ou sa performance énergétique.
+
+- Séparation modérée des clusters.
+
+- Les évolutions des prix moyens ne constituent pas un indice immobilier à qualité constante.
 
 
 
-\- Étendre l'analyse à d'autres régions.
-
-\- Intégrer de nouvelles années de données.
-
-\- Enrichir les données avec des indicateurs socio-économiques.
-
-\- Intégrer les données de performance énergétique.
-
-\- Améliorer l'identification des mutations complexes.
-
-\- Automatiser davantage le pipeline ETL.
-
-\- Tester d'autres méthodes de segmentation.
+### Perspectives d'amélioration
 
 
 
-\## 16. Gestion de projet
+- Étendre l'analyse à d'autres régions.
+
+- Intégrer de nouvelles années de données.
+
+- Enrichir les données avec des indicateurs socio-économiques.
+
+- Intégrer les données de performance énergétique.
+
+- Améliorer l'identification des mutations complexes.
+
+- Automatiser davantage le pipeline ETL.
+
+- Tester d'autres méthodes de segmentation.
+
+
+
+## 16. Gestion de projet
 
 
 
@@ -720,17 +647,17 @@ Le suivi du projet est structuré dans Trello à travers les catégories suivant
 
 
 
-\- Vision et objectifs du projet.
+- Vision et objectifs du projet.
 
-\- To Do.
+- To Do.
 
-\- In Progress inférieur à 20 %.
+- In Progress inférieur à 20 %.
 
-\- In Progress supérieur à 20 %.
+- In Progress supérieur à 20 %.
 
-\- Blocked / À vérifier.
+- Blocked / À vérifier.
 
-\- Done.
+- Done.
 
 
 
@@ -738,7 +665,7 @@ Cette organisation permet de documenter les tâches réalisées, les contrôles 
 
 
 
-\## 17. Structure du projet
+## 17. Structure du projet
 
 
 
@@ -748,9 +675,9 @@ Analyse-Immobilier-IDF-2023-2025/
 
 |
 
-|-- Data\_source/
+|-- Data_source/
 
-|-- Data\_resultats/
+|-- Data_resultats/
 
 |-- documentation/
 
@@ -758,7 +685,7 @@ Analyse-Immobilier-IDF-2023-2025/
 
 |-- mysql/
 
-|-- power\_bi/
+|-- power_bi/
 
 |-- presentation/
 
@@ -778,27 +705,27 @@ Les scripts Python sont conservés à la racine afin de respecter les chemins ut
 
 
 
-\## 18. Installation et exécution
+## 18. Installation et exécution
 
 
 
-\### Prérequis
+### Prérequis
 
 
 
-\- Python
+- Python
 
-\- Un compte MongoDB Atlas
+- Un compte MongoDB Atlas
 
-\- Un serveur MySQL
+- Un serveur MySQL
 
-\- Power BI Desktop
+- Power BI Desktop
 
-\- Les fichiers sources DVF 2023, 2024 et 2025
+- Les fichiers sources DVF 2023, 2024 et 2025
 
 
 
-\### Installation des dépendances
+### Installation des dépendances
 
 
 
@@ -810,11 +737,11 @@ pip install -r requirements.txt
 
 
 
-\### Préparation des données
+### Préparation des données
 
 
 
-Télécharger les fichiers DVF et les placer dans le dossier `Data\_source`.
+Télécharger les fichiers DVF et les placer dans le dossier `Data_source`.
 
 
 
@@ -822,15 +749,15 @@ Exécuter les scripts dans leur ordre logique :
 
 
 
-1\. Scripts 01 à 07 : extraction et préparation.
+1. Scripts 01 à 07 : extraction et préparation.
 
-2\. Scripts 08 et 09 : connexion et chargement MongoDB.
+2. Scripts 08 et 09 : connexion et chargement MongoDB.
 
-3\. Scripts 12 à 16 : préparation et clustering.
+3. Scripts 12 à 16 : préparation et clustering.
 
-4\. Scripts 25 à 31 : création et alimentation MySQL.
+4. Scripts 25 à 31 : création et alimentation MySQL.
 
-5\. Script 32 : orchestration des vérifications.
+5. Script 32 : orchestration des vérifications.
 
 
 
@@ -862,39 +789,39 @@ Le script 32 orchestre les contrôles de vérification. Il ne relance pas automa
 
 
 
-\## 19. Compétences mobilisées
+## 19. Compétences mobilisées
 
 
 
-\- Data Analysis
+- Data Analysis
 
-\- Big Data
+- Big Data
 
-\- Data Cleaning
+- Data Cleaning
 
-\- ETL
+- ETL
 
-\- SQL et NoSQL
+- SQL et NoSQL
 
-\- Modélisation de données
+- Modélisation de données
 
-\- Machine Learning non supervisé
+- Machine Learning non supervisé
 
-\- Business Intelligence
+- Business Intelligence
 
-\- Data Visualization
+- Data Visualization
 
-\- Gestion de projet
+- Gestion de projet
 
-\- Analyse et interprétation des résultats
-
-
-
-\## 20. Auteur
+- Analyse et interprétation des résultats
 
 
 
-\*\*Kaoutar Ammour\*\*
+## 20. Auteur
+
+
+
+**Kaoutar Ammour**
 
 
 
@@ -910,7 +837,7 @@ Décembre 2026.
 
 
 
-\---
+---
 
 
 
@@ -945,4 +872,8 @@ Le tableau Trello permet de visualiser les différentes étapes
 du projet, les tâches réalisées et les tâches restantes.
 
 ![Gestion de projet Trello](documentation/gestion_projet_trello.png)
+
+
+
+
 

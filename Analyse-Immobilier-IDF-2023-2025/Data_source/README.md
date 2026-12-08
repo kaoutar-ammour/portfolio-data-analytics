@@ -1,8 +1,8 @@
-\# Données sources - DVF
+﻿# Données sources - DVF
 
 
 
-\## Source officielle
+## Source officielle
 
 
 
@@ -18,63 +18,58 @@ Portail : https://www.data.gouv.fr/
 
 
 
-\## Fichiers utilisés
+## Fichiers utilisés
 
 
 
 | Fichier | Nombre de lignes |
-
 |---|---:|
-
 | ValeursFoncieres-2023.txt | 3 819 188 |
-
 | ValeursFoncieres-2024.txt | 3 505 340 |
-
 | ValeursFoncieres-2025.txt | 3 793 113 |
-
 | Total | 11 117 641 |
 
 
 
-\## Caractéristiques des fichiers
+## Caractéristiques des fichiers
 
 
 
-\- Format : TXT
+- Format : TXT
 
-\- Séparateur : pipe (|)
+- Séparateur : pipe (|)
 
-\- Encodage utilisé : UTF-8
+- Encodage utilisé : UTF-8
 
-\- Nombre de colonnes : 43
+- Nombre de colonnes : 43
 
-\- Période : 2023-2025
+- Période : 2023-2025
 
-\- Périmètre source : France
+- Périmètre source : France
 
-\- Périmètre analysé : Île-de-France
-
-
-
-\## Instructions de téléchargement
+- Périmètre analysé : Île-de-France
 
 
 
-1\. Accéder au portail data.gouv.fr.
-
-2\. Rechercher le jeu de données Demandes de valeurs foncières.
-
-3\. Télécharger les fichiers des années 2023, 2024 et 2025.
-
-4\. Décompresser les fichiers si nécessaire.
-
-5\. Placer les trois fichiers TXT dans le dossier Data\_source.
-
-6\. Respecter les noms des fichiers indiqués ci-dessus.
+## Instructions de téléchargement
 
 
 
-\## Traitement des données
+1. Accéder au portail data.gouv.fr.
+
+2. Rechercher le jeu de données Demandes de valeurs foncières.
+
+3. Télécharger les fichiers des années 2023, 2024 et 2025.
+
+4. Décompresser les fichiers si nécessaire.
+
+5. Placer les trois fichiers TXT dans le dossier Data_source.
+
+6. Respecter les noms des fichiers indiqués ci-dessus.
+
+
+
+## Traitement des données
 
 
 
@@ -94,7 +89,7 @@ départements de l'Île-de-France.
 
 
 
-\## Volumétrie et publication
+## Volumétrie et publication
 
 
 
@@ -111,4 +106,8 @@ Le fichier .gitignore permet d'exclure ces données du dépôt.
 Les utilisateurs doivent télécharger les données directement
 
 depuis la source officielle et respecter leurs conditions de réutilisation.
+
+
+
+
 

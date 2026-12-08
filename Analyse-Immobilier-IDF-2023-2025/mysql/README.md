@@ -1,8 +1,8 @@
-\# MySQL - Entrepôt de données immobilières
+﻿# MySQL - Entrepôt de données immobilières
 
 
 
-\## 1. Objectif
+## 1. Objectif
 
 
 
@@ -20,29 +20,29 @@ pour la création des tableaux de bord interactifs.
 
 
 
-\## 2. Configuration
+## 2. Configuration
 
 
 
-\- SGBD : MySQL
+- SGBD : MySQL
 
-\- Version utilisée : 8.0.46
+- Version utilisée : 8.0.46
 
-\- Hébergement : serveur local
+- Hébergement : serveur local
 
-\- Port : 3306
+- Port : 3306
 
-\- Base de données : immobilier\_idf\_dw
+- Base de données : immobilier_idf_dw
 
-\- Bibliothèque Python : mysql-connector-python
+- Bibliothèque Python : mysql-connector-python
 
-\- Nombre de tables : 7
+- Nombre de tables : 7
 
-\- Modélisation : schéma en flocon pour la dimension géographique
+- Modélisation : schéma en flocon pour la dimension géographique
 
 
 
-\## 3. Architecture de l'entrepôt
+## 3. Architecture de l'entrepôt
 
 
 
@@ -50,27 +50,27 @@ pour la création des tableaux de bord interactifs.
 
 erDiagram
 
-&#x20;   dim\_departement ||--o{ dim\_commune : contient
+&#x20;   dim_departement ||--o{ dim_commune : contient
 
-&#x20;   dim\_commune ||--o{ fait\_immobilier : localise
+&#x20;   dim_commune ||--o{ fait_immobilier : localise
 
-&#x20;   dim\_temps ||--o{ fait\_immobilier : date
+&#x20;   dim_temps ||--o{ fait_immobilier : date
 
-&#x20;   dim\_type\_logement ||--o{ fait\_immobilier : caracterise
+&#x20;   dim_type_logement ||--o{ fait_immobilier : caracterise
 
-&#x20;   dim\_commune ||--o| resultats\_clustering : classification
+&#x20;   dim_commune ||--o| resultats_clustering : classification
 
-&#x20;   profils\_clusters ||--o{ resultats\_clustering : regroupe
+&#x20;   profils_clusters ||--o{ resultats_clustering : regroupe
 
 ```
 
 
 
-\## 4. Structure des tables
+## 4. Structure des tables
 
 
 
-\### dim\_departement
+### dim_departement
 
 
 
@@ -78,9 +78,9 @@ Dimension des départements franciliens.
 
 
 
-\- code\_departement : clé primaire
+- code_departement : clé primaire
 
-\- nom\_departement
+- nom_departement
 
 
 
@@ -88,7 +88,7 @@ Nombre de lignes : 8.
 
 
 
-\### dim\_commune
+### dim_commune
 
 
 
@@ -96,11 +96,11 @@ Dimension géographique des communes et arrondissements.
 
 
 
-\- code\_insee : clé primaire
+- code_insee : clé primaire
 
-\- nom\_commune
+- nom_commune
 
-\- code\_departement : clé étrangère
+- code_departement : clé étrangère
 
 
 
@@ -108,7 +108,7 @@ Nombre de lignes : 1 281.
 
 
 
-\### dim\_temps
+### dim_temps
 
 
 
@@ -116,7 +116,7 @@ Dimension temporelle.
 
 
 
-\- annee : clé primaire
+- annee : clé primaire
 
 
 
@@ -128,7 +128,7 @@ Années étudiées : 2023, 2024 et 2025.
 
 
 
-\### dim\_type\_logement
+### dim_type_logement
 
 
 
@@ -136,9 +136,9 @@ Dimension des types de logements.
 
 
 
-\- id\_type : clé primaire
+- id_type : clé primaire
 
-\- type\_logement
+- type_logement
 
 
 
@@ -150,7 +150,7 @@ Types de logements : Maison et Appartement.
 
 
 
-\### fait\_immobilier
+### fait_immobilier
 
 
 
@@ -160,23 +160,23 @@ retenues après les contrôles de qualité.
 
 
 
-\- id\_observation : clé primaire
+- id_observation : clé primaire
 
-\- date\_mutation
+- date_mutation
 
-\- annee : clé étrangère
+- annee : clé étrangère
 
-\- code\_insee : clé étrangère
+- code_insee : clé étrangère
 
-\- id\_type : clé étrangère
+- id_type : clé étrangère
 
-\- valeur\_fonciere
+- valeur_fonciere
 
-\- surface\_reelle\_bati
+- surface_reelle_bati
 
-\- nombre\_pieces\_principales
+- nombre_pieces_principales
 
-\- prix\_m2
+- prix_m2
 
 
 
@@ -184,7 +184,7 @@ Nombre de lignes : 344 117.
 
 
 
-\### profils\_clusters
+### profils_clusters
 
 
 
@@ -194,19 +194,19 @@ immobiliers obtenus avec K-means.
 
 
 
-\- cluster : clé primaire
+- cluster : clé primaire
 
-\- profil\_immobilier
+- profil_immobilier
 
-\- nombre\_communes
+- nombre_communes
 
-\- nombre\_documents
+- nombre_documents
 
-\- prix\_median\_m2\_moyen
+- prix_median_m2_moyen
 
-\- surface\_moyenne
+- surface_moyenne
 
-\- pourcentage\_appartements
+- pourcentage_appartements
 
 
 
@@ -214,7 +214,7 @@ Nombre de lignes : 3.
 
 
 
-\### resultats\_clustering
+### resultats_clustering
 
 
 
@@ -222,19 +222,19 @@ Table contenant la classification des zones géographiques.
 
 
 
-\- code\_insee : clé primaire et clé étrangère
+- code_insee : clé primaire et clé étrangère
 
-\- cluster : clé étrangère
+- cluster : clé étrangère
 
-\- nombre\_documents
+- nombre_documents
 
-\- prix\_moyen\_m2
+- prix_moyen_m2
 
-\- prix\_median\_m2
+- prix_median_m2
 
-\- surface\_moyenne
+- surface_moyenne
 
-\- pourcentage\_appartements
+- pourcentage_appartements
 
 
 
@@ -242,7 +242,7 @@ Nombre de lignes : 689.
 
 
 
-\## 5. Alimentation de l'entrepôt
+## 5. Alimentation de l'entrepôt
 
 
 
@@ -252,7 +252,7 @@ préparé avec Python et des référentiels du projet.
 
 
 
-La table fait\_immobilier est alimentée directement
+La table fait_immobilier est alimentée directement
 
 depuis MongoDB Atlas.
 
@@ -262,11 +262,11 @@ Les observations sont filtrées selon les critères suivants :
 
 
 
-\- Vente non ambiguë.
+- Vente non ambiguë.
 
-\- Prix au m² supérieur ou égal à 612,13 euros.
+- Prix au m² supérieur ou égal à 612,13 euros.
 
-\- Prix au m² inférieur ou égal à 18 391,34 euros.
+- Prix au m² inférieur ou égal à 18 391,34 euros.
 
 
 
@@ -278,52 +278,38 @@ Les résultats du Machine Learning sont importés depuis :
 
 
 
-\- profils\_clusters.csv
+- profils_clusters.csv
 
-\- communes\_clusters\_final.csv
+- communes_clusters_final.csv
 
 
 
-\## 6. Volumétrie finale
+## 6. Volumétrie finale
 
 
 
 | Table | Nombre de lignes |
-
 |---|---:|
-
-| dim\_departement | 8 |
-
-| dim\_commune | 1 281 |
-
-| dim\_temps | 3 |
-
-| dim\_type\_logement | 2 |
-
-| fait\_immobilier | 344 117 |
-
-| profils\_clusters | 3 |
-
-| resultats\_clustering | 689 |
-
+| dim_departement | 8 |
+| dim_commune | 1 281 |
+| dim_temps | 3 |
+| dim_type_logement | 2 |
+| fait_immobilier | 344 117 |
+| profils_clusters | 3 |
+| resultats_clustering | 689 |
 | Total | 346 103 |
 
 
 
-\## 7. Contrôle de cohérence
+## 7. Contrôle de cohérence
 
 
 
 | Indicateur | MongoDB Atlas | MySQL |
-
 |---|---:|---:|
-
 | Observations retenues | 344 117 | 344 117 |
-
 | Prix moyen au m² | 5 794,44 | 5 794,44 |
-
 | Prix minimum au m² | 612,24 | 612,24 |
-
 | Prix maximum au m² | 18 388,89 | 18 388,89 |
 
 
@@ -334,25 +320,25 @@ et des indicateurs agrégés entre les deux bases.
 
 
 
-\## 8. Exemples de requêtes SQL
+## 8. Exemples de requêtes SQL
 
 
 
-\### Nombre d'observations
+### Nombre d'observations
 
 
 
 ```sql
 
-SELECT COUNT(\*) AS nombre\_observations
+SELECT COUNT(*) AS nombre_observations
 
-FROM fait\_immobilier;
+FROM fait_immobilier;
 
 ```
 
 
 
-\### Indicateurs globaux
+### Indicateurs globaux
 
 
 
@@ -360,23 +346,23 @@ FROM fait\_immobilier;
 
 SELECT
 
-&#x20;   COUNT(\*) AS nombre\_observations,
+&#x20;   COUNT(*) AS nombre_observations,
 
-&#x20;   ROUND(AVG(prix\_m2), 2) AS prix\_moyen\_m2,
+&#x20;   ROUND(AVG(prix_m2), 2) AS prix_moyen_m2,
 
-&#x20;   MIN(prix\_m2) AS prix\_minimum\_m2,
+&#x20;   MIN(prix_m2) AS prix_minimum_m2,
 
-&#x20;   MAX(prix\_m2) AS prix\_maximum\_m2,
+&#x20;   MAX(prix_m2) AS prix_maximum_m2,
 
-&#x20;   ROUND(AVG(surface\_reelle\_bati), 2) AS surface\_moyenne
+&#x20;   ROUND(AVG(surface_reelle_bati), 2) AS surface_moyenne
 
-FROM fait\_immobilier;
+FROM fait_immobilier;
 
 ```
 
 
 
-\### Évolution annuelle des prix
+### Évolution annuelle des prix
 
 
 
@@ -386,11 +372,11 @@ SELECT
 
 &#x20;   annee,
 
-&#x20;   COUNT(\*) AS nombre\_observations,
+&#x20;   COUNT(*) AS nombre_observations,
 
-&#x20;   ROUND(AVG(prix\_m2), 2) AS prix\_moyen\_m2
+&#x20;   ROUND(AVG(prix_m2), 2) AS prix_moyen_m2
 
-FROM fait\_immobilier
+FROM fait_immobilier
 
 GROUP BY annee
 
@@ -400,7 +386,7 @@ ORDER BY annee;
 
 
 
-\### Analyse par département
+### Analyse par département
 
 
 
@@ -408,31 +394,31 @@ ORDER BY annee;
 
 SELECT
 
-&#x20;   d.nom\_departement,
+&#x20;   d.nom_departement,
 
-&#x20;   COUNT(\*) AS nombre\_observations,
+&#x20;   COUNT(*) AS nombre_observations,
 
-&#x20;   ROUND(AVG(f.prix\_m2), 2) AS prix\_moyen\_m2
+&#x20;   ROUND(AVG(f.prix_m2), 2) AS prix_moyen_m2
 
-FROM fait\_immobilier f
+FROM fait_immobilier f
 
-JOIN dim\_commune c
+JOIN dim_commune c
 
-&#x20;   ON f.code\_insee = c.code\_insee
+&#x20;   ON f.code_insee = c.code_insee
 
-JOIN dim\_departement d
+JOIN dim_departement d
 
-&#x20;   ON c.code\_departement = d.code\_departement
+&#x20;   ON c.code_departement = d.code_departement
 
-GROUP BY d.code\_departement, d.nom\_departement
+GROUP BY d.code_departement, d.nom_departement
 
-ORDER BY prix\_moyen\_m2 DESC;
+ORDER BY prix_moyen_m2 DESC;
 
 ```
 
 
 
-\### Comparaison des types de logements
+### Comparaison des types de logements
 
 
 
@@ -440,35 +426,35 @@ ORDER BY prix\_moyen\_m2 DESC;
 
 SELECT
 
-&#x20;   t.type\_logement,
+&#x20;   t.type_logement,
 
-&#x20;   COUNT(\*) AS nombre\_observations,
+&#x20;   COUNT(*) AS nombre_observations,
 
-&#x20;   ROUND(AVG(f.prix\_m2), 2) AS prix\_moyen\_m2,
+&#x20;   ROUND(AVG(f.prix_m2), 2) AS prix_moyen_m2,
 
-&#x20;   ROUND(AVG(f.surface\_reelle\_bati), 2) AS surface\_moyenne
+&#x20;   ROUND(AVG(f.surface_reelle_bati), 2) AS surface_moyenne
 
-FROM fait\_immobilier f
+FROM fait_immobilier f
 
-JOIN dim\_type\_logement t
+JOIN dim_type_logement t
 
-&#x20;   ON f.id\_type = t.id\_type
+&#x20;   ON f.id_type = t.id_type
 
-GROUP BY t.type\_logement;
+GROUP BY t.type_logement;
 
 ```
 
 
 
-\### Consultation des profils immobiliers
+### Consultation des profils immobiliers
 
 
 
 ```sql
 
-SELECT \*
+SELECT *
 
-FROM profils\_clusters
+FROM profils_clusters
 
 ORDER BY cluster;
 
@@ -476,29 +462,29 @@ ORDER BY cluster;
 
 
 
-\## 9. Scripts Python associés
+## 9. Scripts Python associés
 
 
 
-\- 25\_connexion\_mysql.py
+- 25_connexion_mysql.py
 
-\- 26\_creation\_base\_mysql.py
+- 26_creation_base_mysql.py
 
-\- 27\_creation\_tables\_mysql.py
+- 27_creation_tables_mysql.py
 
-\- 28\_alimentation\_dimensions\_mysql.py
+- 28_alimentation_dimensions_mysql.py
 
-\- 29\_alimentation\_faits\_mysql.py
+- 29_alimentation_faits_mysql.py
 
-\- 30\_verification\_fichiers\_clustering.py
+- 30_verification_fichiers_clustering.py
 
-\- 30\_insertion\_clustering\_mysql.py
+- 30_insertion_clustering_mysql.py
 
-\- 31\_verification\_requetes\_mysql.py
+- 31_verification_requetes_mysql.py
 
 
 
-\## 10. Sécurité
+## 10. Sécurité
 
 
 
@@ -514,7 +500,7 @@ Les paramètres de connexion doivent être adaptés
 
 
 
-\## 11. Connexion à Power BI
+## 11. Connexion à Power BI
 
 
 
@@ -538,7 +524,7 @@ et de construire quatre tableaux de bord interactifs.
 
 
 
-\## 12. Conclusion
+## 12. Conclusion
 
 
 
@@ -553,4 +539,8 @@ leur exploitation dans Power BI.
 Il assure la liaison entre le traitement Big Data,
 
 le Machine Learning et la restitution décisionnelle.
+
+
+
+
 
